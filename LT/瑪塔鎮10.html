@@ -1,0 +1,1995 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta property="og:title" content="追蹤代理">
+        <meta property="og:description" content="">
+        <title>追蹤代理</title>
+        <style>
+            :root{
+                --color-bg: #454752;
+                --color-title: #FFFFFF;
+                --color-subtitle: #dddddd;
+                --color-talk-bg: #1E1E1E;
+                --color-talk-panel-bg: #2A2A2A;
+                --color-talk-panel-text: #EEEEEE;
+            }
+            body { display:flex; flex-direction:column; align-items:center; background:var(--color-bg); }
+            h1{ margin: 5px 0; color:var(--color-title); }
+            ._hidden { display:none !important; }
+            ._main { display:flex; flex-direction:column; align-items:stretch; gap:10px; width:100%; max-width:1080px; }
+            ._subtitle { color:var(--color-subtitle); margin-top:0; margin-bottom: 20px; }
+            ._sctitle { background:#ddd; margin-top:30px; padding:10px;font-weight:bold;font-size:1.3rem;text-align:center; }
+
+            ._talk { display:flex; flex-direction:row; gap:2px; background:var(--color-talk-bg); width:100%; border-radius:5px; }
+            ._talk ._lCol { width:110px; flex-shrink:0; margin:6px; margin-right:0; }
+            ._talk ._rCol { flex:1; display:flex; flex-direction: column; }
+            ._talk ._img { width:110px; height:110px; background-repeat:no-repeat; background-size:cover; background-color:#ffffff10; }
+            ._talk ._name { margin:6px; height:20px; font-size:18px; display:flex; justify-content:space-between; }
+            ._talk ._channel { margin-left:5px; color:#888888; display:none; }
+            ._talk ._content { flex:1; margin:6px; background:var(--color-talk-panel-bg); color:var(--color-talk-panel-text); font-size:1.1rem; padding:10px; border-radius:5px; }
+            ._talk._other { width:50%; margin-left:auto; }
+            ._talk._other ._lCol { display:none; }
+            ._talk._other ._name { justify-content:end; }
+            ._talk._other ._channel { display:block; }
+            ._talk._other ._content { background:black; color:white; text-align:right; }
+
+            ._halt { padding:30px 0; }
+            ._sctitle { border-radius:5px; }
+            ._bg-img { display:flex; justify-content: center; }
+            ._bg-img img { max-width:100%; max-height:400px; }
+
+            ._actor_b3d31a34e64c ._name { color:#888888; content:'GM'; }
+            ._actor_b3d31a34e64c ._img { background-image:url(''); display:none; }
+            ._actor_3f2d048850ec ._name { color:#888888; content:'system'; }
+            ._actor_3f2d048850ec ._img { background-image:url(''); display:none; }
+            ._actor_6d630a2c6a4f ._name { color:#888888; content:'菲比'; }
+            ._actor_6d630a2c6a4f ._img { background-image:url('https://images.plurk.com/4la2Q2CEQKUYUUftR5bq1r.png'); display:block; }
+            ._actor_d6f240de38a0 ._name { color:#888888; content:'黑羽夜翼'; }
+            ._actor_d6f240de38a0 ._img { background-image:url('https://images.plurk.com/61uLLtO4dG6Gk3tFJlYufy.png'); display:block; }
+            ._actor_55cfb8db3ee8 ._name { color:#888888; content:'亞斯夫'; }
+            ._actor_55cfb8db3ee8 ._img { background-image:url('https://images.plurk.com/3E3UeFeCWPfIN47UTiOrSf.png'); display:block; }
+            ._actor_e164b0044a7f ._name { color:#888888; content:'尼斯'; }
+            ._actor_e164b0044a7f ._img { background-image:url('https://images.plurk.com/7nTPgIwyfLoeh8pH0PxOrq.png'); display:block; }
+            ._actor_15240ac7d246 ._name { color:#888888; content:'戈丹'; }
+            ._actor_15240ac7d246 ._img { background-image:url('https://images.plurk.com/6uX9qhlxNAChiHt0uspMap.png'); display:block; }
+            ._actor_94525614d3ee ._name { color:#888888; content:'皮克'; }
+            ._actor_94525614d3ee ._img { background-image:url('https://images.plurk.com/6PHeoaoAFafNiZzLVyWHpW.png'); display:block; }
+            ._actor_7a2be0d5b7b8 ._name { color:#888888; content:'葛伊'; }
+            ._actor_7a2be0d5b7b8 ._img { background-image:url('https://images.plurk.com/iYbdOfEXKsORfmhz4UHv5.png'); display:block; }
+            ._actor_0cef3c0a4fd6 ._name { color:#888888; content:'獵人'; }
+            ._actor_0cef3c0a4fd6 ._img { background-image:url('https://images.plurk.com/16ZSbheu8H4Pz9sgm1zon6.png'); display:block; }
+            ._actor_52951e6d8580 ._name { color:#888888; content:'黑市主持者'; }
+            ._actor_52951e6d8580 ._img { background-image:url('https://images.plurk.com/3Rps0XOHiVpsUEjMcjJkLK.png'); display:block; }
+            ._actor_a339f5f3a476 ._name { color:#888888; content:'黑市成員'; }
+            ._actor_a339f5f3a476 ._img { background-image:url('https://images.plurk.com/5MgLjzyrVHgjndehPOXcmg.png'); display:block; }
+            ._actor_44b9956dcc03 ._name { color:#888888; content:'蕾普莉'; }
+            ._actor_44b9956dcc03 ._img { background-image:url('https://images.plurk.com/3yAb1j0VFHCvkmh0LZtsOq.png'); display:block; }
+            ._actor_c0e69ed1770b ._name { color:#888888; content:'鷹爪'; }
+            ._actor_c0e69ed1770b ._img { background-image:url('https://images.plurk.com/lg6m85YpheCBBGuxNgQJU.png'); display:block; }
+            ._actor_1b64dc4fae45 ._name { color:#888888; content:'炭鼬'; }
+            ._actor_1b64dc4fae45 ._img { background-image:url('https://images.plurk.com/3XpoixPWBAYuPNzcevUxx0.png'); display:block; }
+            ._actor_615b0e6223dc ._name { color:#888888; content:'艾詩妮雅'; }
+            ._actor_615b0e6223dc ._img { background-image:url('https://images.plurk.com/5NbZJwBwjciGY9So17OM0l.png'); display:block; }
+            ._actor_37a41bbb9d1e ._name { color:#888888; content:'護衛'; }
+            ._actor_37a41bbb9d1e ._img { background-image:url('https://images.plurk.com/5rDuDHWZKlDBBEA9L1yWON.png'); display:block; }
+        </style>
+        <meta-data class="_hidden">
+            <channel>
+                _ch_bd2b61c9aa27: { name:"主要"; main:true; hide:false; }
+            </channel>
+        </meta-data>
+    </head>
+    <body>
+        <div class="_hidden"><version>hazmole_v2.0</version></div>
+        <h1>追蹤代理</h1>
+        <div class="_subtitle"></div>
+
+        <div class="_main">
+<div class="_script-outer " data-type="title">
+    <div class="_sctitle">小知識</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">【村莊】<br>有些地區會有零散分佈的小村莊，名義上有自己的所屬城鎮，但實際上除了繳稅跟戶籍登記之外，其餘的生活都已經自給自足了。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="title">
+    <div class="_sctitle">狀態更新</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 命運點 : 1 → 3</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="title">
+    <div class="_sctitle">瑪塔鎮</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="setBg">
+    <div class="_bg-img"><img src="https://images.plurk.com/5MZNEeogIEFk0SjjRiYGgG.jpg"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">菲比潛伏到看清楚葛伊的真面目後，這才動身趕往森林小屋，準備阻止另外一場血案發生。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">4DF+2 #運動 (4DF+2) ＞ [ ][-][-][+]+2 ＞ Average(+1)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">4DF+6 #運動 (4DF+6) ＞ [-][-][-][+]+6 ＞ Great(+4)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※援引局勢形象【森林探勘紀錄】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 免費援引 : 2 → 1</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※重新擲骰</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">4DF+6 #運動 (4DF+6) ＞ [-][-][+][ ]+6 ＞ Superb(+5)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※援引守護靈形象【裝備型、飛行型】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 命運點 : 3 → 2</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※檢定 +2</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="title">
+    <div class="_sctitle">森林小屋</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="setBg">
+    <div class="_bg-img"><img src="https://images.plurk.com/4i8WZk8wT9JRv2aPcS0ch3.jpg"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">菲比從天上飛到現場時，發現自己慢了半步──或者應該說，有人快了半步。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_55cfb8db3ee8 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            亞斯夫
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">曦族的犯罪者一個照面都沒能撐過，整個人幾乎被撕成兩段。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_e164b0044a7f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            尼斯
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">另一個人則是胸口被開了個洞。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">做出這一切的人正抬起頭，面無表情地看著天上的影子。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「……妳來了。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">注意到菲比並沒有放任兩人行兇，他的臉色和緩了些。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「嗯。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「你沒有來開會，我還以為只有我會來。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「瑪塔鎮不好回，我外面有管道。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「我沒殺的人，再犯罪就算我的，我不會讓這種事再發生。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「是嗎。」我以為他這陣子會光逃亡就費盡全力，看來是我太低估他了。不知道他查了多少。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「這陣子有其他進展嗎？」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「針對獵人的委託又開始了。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「其它沒有。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「我這裡倒是知道幕後主使者了，」我決定向他直說：<br>「蕾普莉。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「雖說是認識，其實也不算特別熟的人，你或許也對她沒什麼印象。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「她是以前一個蠻崇拜我們的森林族。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「蕾普莉……」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">他皺起眉頭想了一會，最後搖了搖頭問道：</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「守護靈？」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「據說就是創造力量之葉。對我們來說是沒什麼用的能力，但拿到外界就會造成各種麻煩。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「那時候她能力還沒成熟，所以也沒實際看過就是了。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「好，這也是我們的責任。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">他握住自己的手，看向菲比：</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「她在哪？」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">看來這位鷹之爪依然打算採用最簡單暴力的方式，來解決自己的「責任」。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">我搖搖頭。「現在就卡在這裡。找不出來，也不在會議的人群中。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「有其它線索嗎？」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「皮克會和她定期會面。但我撬不開他的嘴，目前我這裡的辦法只有監視他，直到他開始行動。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「沒有拷問嗎？他不像硬骨頭。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「從以前我就不是擅長做這個的，能從他口中套出幕後主使已經是我的極限了。」還有想辦法從他製造的混亂中搶救資料也已經是我的極限。但我把後半句吞了下去。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「嗯……」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">戈丹也不是擅長做這些的人。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「再通知我，我在這幾個鎮活動。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_15240ac7d246 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            戈丹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">戈丹交代了幾個不同的落腳點，讓菲比可以在瑪塔鎮以外的地方找到他。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">「好吧。那就這樣。」我還以為他要再衝一次宅邸。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="title">
+    <div class="_sctitle">瑪塔鎮</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="setBg">
+    <div class="_bg-img"><img src="https://images.plurk.com/5MZNEeogIEFk0SjjRiYGgG.jpg"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">告別戈丹後，菲比回到瑪塔鎮。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_94525614d3ee _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            皮克
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">皮克依然沒有鬆口，交涉陷入膠著。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">目前無計可施，我決定做我最會做的事——跟蹤他一陣子，看他會不會自己去找她。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="title">
+    <div class="_sctitle">挑戰開始</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※局勢形象：【鷹之冠的代理人】【罪證確鑿】【豪宅血案的通緝令】【森林探勘紀錄】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※挑戰內容：【跟蹤皮克】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">於是，我花了點時間摸清他的日常作息，並在他出門時在高空中監視他。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">我想他現在大概很怕被抓，應該不會挑警備隊巡視的時間。於是我也調查了警備隊的動向，在警備鬆散時加強監視。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">4DF+0 #調查 (4DF) ＞ [+][+][+][-] ＞ Fair(+2)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※援引守護靈形象【暗夜行者】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 命運點 : 2 → 1</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※檢定 +2</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※建立局勢形象【警備隊巡邏規律】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 免費援引 : 0 → 1</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">4DF+4 #隱匿 (4DF+4) ＞ [-][ ][-][ ]+4 ＞ Fair(+2)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※援引局勢形象【警備隊巡邏規律】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 免費援引 : 1 → 0</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※重新擲骰</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">4DF+4 #隱匿 (4DF+4) ＞ [-][+][+][+]+4 ＞ Fantastic(+6)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※守護靈絕技【消失了？！】：每場衝突／挑戰一次，承受 1 點物理壓力，建立【消失了？！】局勢形象，並獲得 1 次免費援引。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 物理壓力 : 6 → 5</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※建立局勢形象【消失了？！】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 免費援引 : 0 → 1</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※援引局勢形象【消失了？！】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 免費援引 : 1 → 0</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※檢定 +2</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">菲比首先調查了警備隊的巡邏規律，這比預期的簡單許多：要注意的幾乎只有治安官艾詩妮雅，其它治安隊成員多半只是在敷衍工作。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">這位治安官雖然勤勉認真，但他是個曦族人，這點就讓他入夜後的行動極為受限，尤其是氣溫最低的清晨時分，幾乎不會看到他出沒。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">於是，當一輛馬車在深夜駛出莊園時，菲比第一時間就注意到了。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">然而，談判僵持的現狀，也讓皮克有所防備。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">菲比很快看到第二輛、第三輛馬車。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">從外頭看不見皮克究竟在哪一輛車上。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※新增挑戰項目【辨別目標】。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">我盯著三台馬車，先看它們分別朝向哪個方向。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">我將飛行高度再提高一些，讓黑羽夜翼能得到更廣的視野。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">三輛馬車在駛離莊園後就逐漸分散，一輛往瑪塔鎮中心、一輛往翠峰城，最後一輛則是往郊外的方向。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">我想了一下，決定先追往瑪塔鎮中心那台。<br>因為距離最近。就算選錯了，還來得及追另外兩台的機率較高。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_7a2be0d5b7b8 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            葛伊
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">菲比注意到那輛馬車行駛到酒館後門停下，然後葛伊悄悄溜進了馬車。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">馬車沒有動作，只是停在酒館後門外。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">我決定繼續觀察一陣子。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">時間一分一秒過去，菲比注意到自己繼續待下去就要錯過去追其它馬車的機會，但眼前依然沒有變化。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">我決定改追郊外那條。雖然說不知道目的地，不過馬車在郊外能走的地方有限，也能從輪子的痕跡判斷。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">4DF+3 #感知 (4DF+3) ＞ [-][+][ ][-]+3 ＞ Fair(+2)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 免費援引 : 2 → 1</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※援引局勢形象【森林探勘紀錄】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※檢定 +2</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※建立局勢形象【馬車蹤跡】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 免費援引 : 0 → 1</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">4DF+0 #調查 (4DF) ＞ [ ][ ][ ][-] ＞ Poor(-1)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※援引局勢形象【馬車蹤跡】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 免費援引 : 1 → 0</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※重新擲骰</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">4DF+0 #調查 (4DF) ＞ [+][-][ ][+] ＞ Average(+1)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※援引局勢形象【森林探勘紀錄】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 免費援引 : 1 → 0</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※檢定 +2</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※援引角色形象【獵人】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3f2d048850ec _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">[ 菲比 ] 命運點 : 1 → 0</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">※檢定 +2</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">菲比透過自己對附近地形的探勘了解，以及過往的獵人經驗，成功透過黑羽夜翼敏銳的感官，在黑暗中捕捉到馬車的蹤跡。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">馬車一路往郊外駛去，菲比也慢慢確認了它的去向──翠峰城周邊最大的森林。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">我加快速度，試圖趕上馬車。如果是在郊外停下來還好，到城內就很難靠足跡找人了。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_d6f240de38a0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            黑羽夜翼
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">4DF+6 #運動 (4DF+6) ＞ [+][ ][+][+]+6 ＞ Legendary(+9)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">菲比全速前進，抵達森林邊緣的時候，正好看見自己的目標現身。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_94525614d3ee _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            皮克
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">皮克從馬車下來，在幾個護衛的簇擁下走進森林。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="title">
+    <div class="_sctitle">挑戰結束</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">幸好追上了。而且目標正確。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_6d630a2c6a4f _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            菲比
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">我保持一定距離，安靜的在樹間穿行。身為獵人的工作經驗起了不少幫助。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_94525614d3ee _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            皮克
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">皮克與護衛們逐漸離開森林的小道，往更隱密的森林深處前進。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b3d31a34e64c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">bd2b61c9aa27</channel>
+        </div>
+        <div class="_content">菲比有預感，這次的行動估計能有突破性的收穫。</div>
+    </div>
+</div>
+</div><!--EOS-->
+        </div>
+    </body>
+</html>
