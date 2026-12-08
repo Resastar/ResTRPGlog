@@ -1,0 +1,2277 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta property="og:title" content="緝捕歸案">
+        <meta property="og:description" content="">
+        <title>緝捕歸案</title>
+        <style>
+            :root{
+                --color-bg: #454752;
+                --color-title: #FFFFFF;
+                --color-subtitle: #dddddd;
+                --color-talk-bg: #1E1E1E;
+                --color-talk-panel-bg: #2A2A2A;
+                --color-talk-panel-text: #EEEEEE;
+            }
+            body { display:flex; flex-direction:column; align-items:center; background:var(--color-bg); }
+            h1{ margin: 5px 0; color:var(--color-title); }
+            ._hidden { display:none !important; }
+            ._main { display:flex; flex-direction:column; align-items:stretch; gap:10px; width:100%; max-width:1080px; }
+            ._subtitle { color:var(--color-subtitle); margin-top:0; margin-bottom: 20px; }
+            ._sctitle { background:#ddd; margin-top:30px; padding:10px;font-weight:bold;font-size:1.3rem;text-align:center; }
+
+            ._talk { display:flex; flex-direction:row; gap:2px; background:var(--color-talk-bg); width:100%; border-radius:5px; }
+            ._talk ._lCol { width:110px; flex-shrink:0; margin:6px; margin-right:0; }
+            ._talk ._rCol { flex:1; display:flex; flex-direction: column; }
+            ._talk ._img { width:110px; height:110px; background-repeat:no-repeat; background-size:cover; background-color:#ffffff10; }
+            ._talk ._name { margin:6px; height:20px; font-size:18px; display:flex; justify-content:space-between; }
+            ._talk ._channel { margin-left:5px; color:#888888; display:none; }
+            ._talk ._content { flex:1; margin:6px; background:var(--color-talk-panel-bg); color:var(--color-talk-panel-text); font-size:1.1rem; padding:10px; border-radius:5px; }
+            ._talk._other { width:50%; margin-left:auto; }
+            ._talk._other ._lCol { display:none; }
+            ._talk._other ._name { justify-content:end; }
+            ._talk._other ._channel { display:block; }
+            ._talk._other ._content { background:black; color:white; text-align:right; }
+
+            ._halt { padding:30px 0; }
+            ._sctitle { border-radius:5px; }
+            ._bg-img { display:flex; justify-content: center; }
+            ._bg-img img { max-width:100%; max-height:400px; }
+
+            ._actor_dca7d557e968 ._name { color:#888888; content:'system'; }
+            ._actor_dca7d557e968 ._img { background-image:url(''); display:none; }
+            ._actor_3a0c4242a716 ._name { color:#888888; content:'GM'; }
+            ._actor_3a0c4242a716 ._img { background-image:url(''); display:none; }
+            ._actor_b8e6a7006e10 ._name { color:#245bdb; content:'水圓圓'; }
+            ._actor_b8e6a7006e10 ._img { background-image:url('https://images.plurk.com/27qXWy3qfV896CbS86G12N.png'); display:block; }
+            ._actor_68e4bdfd30bd ._name { color:#245bdb; content:'小樹'; }
+            ._actor_68e4bdfd30bd ._img { background-image:url('https://images.plurk.com/2M3f9tKx6YV8ZY9VjhTFIW.png'); display:block; }
+            ._actor_cb26845bb6e0 ._name { color:#245bdb; content:'拿諾亞'; }
+            ._actor_cb26845bb6e0 ._img { background-image:url('https://images.plurk.com/7Gz834HkH0fOBsW7ja1Npc.png'); display:block; }
+            ._actor_8fd306a55e2c ._name { color:#2bba21; content:'艾斯沃'; }
+            ._actor_8fd306a55e2c ._img { background-image:url('https://images.plurk.com/5tHecVwoXTGsR9bRK1wkxr.png'); display:block; }
+            ._actor_9aab0038b2a6 ._name { color:#245bdb; content:'小櫻'; }
+            ._actor_9aab0038b2a6 ._img { background-image:url('https://images.plurk.com/uSt1siaEvksunEJB6DYqx.png'); display:block; }
+            ._actor_1a12c37bab84 ._name { color:#245bdb; content:'艾莉克絲'; }
+            ._actor_1a12c37bab84 ._img { background-image:url('https://images.plurk.com/6mbRg8liCqhLs5d0Ar5Ux2.png'); display:block; }
+            ._actor_3ba3912f2461 ._name { color:#888888; content:'叉字蝠'; }
+            ._actor_3ba3912f2461 ._img { background-image:url('https://images.plurk.com/MLnmxLZj2KX7z2IoK3pG0.png'); display:block; }
+            ._actor_d96e99758c20 ._name { color:#245bdb; content:'天芽'; }
+            ._actor_d96e99758c20 ._img { background-image:url('https://images.plurk.com/13C4uP4YQd25A5wEhnO3c.png'); display:block; }
+            ._actor_5f02e550a54c ._name { color:#245bdb; content:'電綿綿'; }
+            ._actor_5f02e550a54c ._img { background-image:url('https://images.plurk.com/1ytr3obW1XgCVFqaJSHaGC.png'); display:block; }
+            ._actor_bd434cb09c01 ._name { color:#245bdb; content:'小黑'; }
+            ._actor_bd434cb09c01 ._img { background-image:url('https://images.plurk.com/41lS4pEbVbLHYeGZhg1vh5.png'); display:block; }
+            ._actor_e569b795b090 ._name { color:#e68619; content:'菲雅'; }
+            ._actor_e569b795b090 ._img { background-image:url('https://images.plurk.com/5igGttCaBS5WszZcKUACY9.png'); display:block; }
+            ._actor_f904c04ef716 ._name { color:#e68619; content:'波諾雅'; }
+            ._actor_f904c04ef716 ._img { background-image:url('https://images.plurk.com/4GU4AqFmRJ0wNnx7miJkrw.png'); display:block; }
+            ._actor_98d7c47ffc31 ._name { color:#7308dd; content:'艾妮薇'; }
+            ._actor_98d7c47ffc31 ._img { background-image:url('https://images.plurk.com/7N1DwOkUya3vT0ktRLIOFV.png'); display:block; }
+            ._actor_5af198b14929 ._name { color:#7308dd; content:'阿勃梭魯'; }
+            ._actor_5af198b14929 ._img { background-image:url('https://images.plurk.com/4zUrZgJ5yoyh8inLdWXiqZ.png'); display:block; }
+            ._actor_82458bb12097 ._name { color:#245bdb; content:'莫述'; }
+            ._actor_82458bb12097 ._img { background-image:url('https://images.plurk.com/7HZ6pH2J3Chn7Jxngv7L8Z.png'); display:block; }
+            ._actor_3a370ffac7ed ._name { color:#888888; content:'大力鱷'; }
+            ._actor_3a370ffac7ed ._img { background-image:url('https://images.plurk.com/2n1jo6sNaiA0c5gCBvovfZ.png'); display:block; }
+            ._actor_fe9b87e512e9 ._name { color:#888888; content:'藍鱷'; }
+            ._actor_fe9b87e512e9 ._img { background-image:url('https://images.plurk.com/6uQyoR3KnC0KcO9dMv9zO2.png'); display:block; }
+            ._actor_91564c2df89a ._name { color:#245bdb; content:'小Q'; }
+            ._actor_91564c2df89a ._img { background-image:url('https://images.plurk.com/703K7q0TKkDPg1PEDhKsf.png'); display:block; }
+            ._actor_99fb78836e24 ._name { color:#f00000; content:'胖嘟嘟'; }
+            ._actor_99fb78836e24 ._img { background-image:url('https://images.plurk.com/7Kxpqw1vqvn19z5GQthp3v.png'); display:block; }
+            ._actor_2b8c7c042dfb ._name { color:#f00000; content:'輕飄飄'; }
+            ._actor_2b8c7c042dfb ._img { background-image:url('https://images.plurk.com/5PMPqeupSMm6jksUpgB8lP.png'); display:block; }
+            ._actor_9b64cf0d5d72 ._name { color:#f00000; content:'輕飄飄 '; }
+            ._actor_9b64cf0d5d72 ._img { background-image:url('https://images.plurk.com/13AAS9bP0FcQJXrjCQsoRd.png'); display:block; }
+            ._actor_4aab54ef7e79 ._name { color:#888888; content:'？？？'; }
+            ._actor_4aab54ef7e79 ._img { background-image:url(''); display:none; }
+            ._actor_7e664e39df5c ._name { color:#7308dd; content:'雷卡'; }
+            ._actor_7e664e39df5c ._img { background-image:url('https://images.plurk.com/75lW0f9mpy1R8UVNOjJ54y.png'); display:block; }
+            ._actor_57b3f14bcec6 ._name { color:#f00000; content:'大王'; }
+            ._actor_57b3f14bcec6 ._img { background-image:url('https://images.plurk.com/5cj8ZfGdbyYqTpOBNxOz3S.png'); display:block; }
+            ._actor_e945ee9134e9 ._name { color:#245bdb; content:'小櫻 '; }
+            ._actor_e945ee9134e9 ._img { background-image:url('https://images.plurk.com/uSt1siaEvksunEJB6DYqx.png'); display:block; }
+        </style>
+        <meta-data class="_hidden">
+            <channel>
+                _ch_afc362bbefce: { name:"主要"; main:true; hide:false; }
+            </channel>
+        </meta-data>
+    </head>
+    <body>
+        <div class="_hidden"><version>hazmole_v2.0</version></div>
+        <h1>緝捕歸案</h1>
+        <div class="_subtitle"></div>
+
+        <div class="_main">
+<div class="_script-outer " data-type="title">
+    <div class="_sctitle">狀態更新</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_dca7d557e968 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">[ 艾斯沃 ] 命運點 : 1 → 3</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="title">
+    <div class="_sctitle">農場</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="setBg">
+    <div class="_bg-img"><img src="https://images.plurk.com/jYLgJZj9hMUyBVLdUJUn5.jpg"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3a0c4242a716 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">救了小黑之後，艾斯沃回到自己的窗沿，繼續先前未完成的重要工作──睡覺。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3a0c4242a716 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">好好睡了一覺起來之後，艾斯沃睜開眼，就看到農舍門口圍了一大群寶可夢。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「……陷阱才是最合理的方針。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「我覺得我裝成一棵樹蹲點才是最簡單有效的方法！」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「大小主人這邊也不能放鬆警惕，她們的安全是最重要的。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3a0c4242a716 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">他們似乎在討論什麼嚴肅的議題。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">聽到「安全」兩個字，藤藤蛇本來剩餘的睡意就全都消了<br>「什麼? 有工作需要幫忙!」<br><br>他啪刷的一聲打開窗戶<br>「拿諾亞哥! 發生甚麼事了?」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「艾斯沃，你起來啦～」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">火焰雞高高跳起，把藤藤蛇抱了下來：</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「正好，我們也想聽你的意見，別擔心，沒有發生什麼別的事。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「是早上小黑那件事，我們要抓住兇手。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">波皇子雙手抱胸，堅決地宣佈。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「兇手? 難道你們已經有什麼頭緒了嗎?」<br>他回想著稍早遇到的事情，但其實一點蛛絲馬跡都沒有<br><br>「我本來以為只是小黑自己掉到洞裡而已」<br><br></div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「很明顯是被襲擊了。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「小黑都快變肉乾了，摔傷我可太懂了，看起來才不是那個樣子的呢！」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「我們還沒有什麼明確的線索，但也不能這樣放任不管。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「嗯...確實是不能放任不管。我對誘餌這個戰術蠻有興趣的」<br><br>他四處張望了一下<br><br>「小黑醒了嗎?」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「小黑醒了一下，現在又睡回去了。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「他說他什麼也沒看到，眼前一黑就昏倒了。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「這樣好想沒有甚麼太有幫助的資訊...」<br><br>「水圓圓! 你的理論是什麼? 對方感覺是什麼來頭?」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「只有兩個可能：野生的遊盪寶可夢，或是寶可夢獵人！」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">他的雙鰭撫過頭上的金色頭冠：</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「如果是寶可夢獵人，小黑早就被抓走了，所以顯然是遊盪的野生寶可夢！」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「蠻有道理的...但有什麼寶可夢的嗜好是把其他寶可夢吸乾嗎?」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「我覺得可能是沼澤型的寶可夢吧?嗯...」<br>他努力擠出一點他知道的事情</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">團隊合作+1</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">4DF+3 #傳說 (4DF+3) ＞ [-][-][+][+]+3 ＞ Good(+3)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「吸乾……」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">她雙鰭交疊，放在（不存在的）下巴位置沉思道：</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「從小黑的狀態來看，應該是蟲系的『吸血』或是草系的『吸取』。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「夜行性、蟲系或草系的寶可夢，沒錯，八成就是這樣！」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「我記得有不少幽靈系的寶可夢也會吸取，而且也符合夜行性的習慣。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">聽到蟲系，藤藤蛇忍不住打了一個寒顫，但他沒有說出他的害怕<br>「夜行性很有可能，感覺是晚上發生的事情」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「所以我就說嘛，晚上蹲點是最好的方法！」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3a0c4242a716 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※建立局勢形象【夜行性？蟲系？草系？幽靈系？】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「其實我感覺這是個好主意...」<br>難得可以對小樹說出這種話<br><br>「趁它還沒抓更多人走，我們先出招」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「對吧、對吧！」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">得到支持的小樹高高舉起雙手，開始旋轉跳躍。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「也可以，那我們要好好安排各個蹲點的位置，還有要不要派出誘餌……」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「也要安排負責守在這邊的寶可夢。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「就讓我當誘餌吧!」<br>艾斯沃沒等任何人問就大喊<br><br>「如果有危險的話，我是最能逃脫的人」<br></div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="title">
+    <div class="_sctitle">挑戰開始</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3a0c4242a716 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※局勢形象：【熟悉的農場家園】、【未知的犯罪兇手】、【夜行性？蟲系？草系？幽靈系？】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3a0c4242a716 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※挑戰內容：<br>→【事前準備】<br>→【揪出兇手】<br>→【緝捕歸案】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「的確，你是最適合的。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">農場的軍師立刻點頭表示認同。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「但這也太危險了，而且上次冒險也是你……」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">農場的大哥卻有些擔憂。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「哥，我是最好的選擇!」<br>他像往常一樣堅持<br><br>「這樣風險最小」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「而且我最有經驗」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">拿諾亞看著艾斯沃認真的小臉，又回頭看了看臥室的方向──小黑還倒在那裏。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">最後，他妥協了：</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「好吧，但你一定要小心。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">接著，他轉頭跟水圓圓交代：</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「計畫就拜託妳了，一定要用最安全的作法，不能輕易冒險。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「哼！我的計畫永遠是最好的計畫！」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「那我要蹲哪裡？我的偽裝絕對是也是最好的偽裝！」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「確實是很好的偽裝，不過如果能多蹲幾個人就好了」<br><br>他看著小樹，有點不太安心<br><br>「我不太確定單靠我跟小樹可以擺平對手」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_cb26845bb6e0 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            拿諾亞
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「艾斯沃說得對，這是整個農場的事，我想大家都會願意幫忙的。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「好，我把所有人都安排進去，讓大家分散在整個農場，一有狀況就互相支援。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「嗯，我在想把跑得快的人員擺在最中間，這樣就可以隨時跑到需要的地方」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">團隊合作: +1</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">4DF+2 #調查 (4DF+2) ＞ [-][-][+][-]+2 ＞ Mediocre(+0)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※援引局勢形象【熟悉的農場家園】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_dca7d557e968 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">[ 艾斯沃 ] 命運點 : 3 → 2</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※重新擲骰</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_b8e6a7006e10 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            水圓圓
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">4DF+2 #調查 (4DF+2) ＞ [+][ ][ ][-]+2 ＞ Fair(+2)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3a0c4242a716 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※挑戰【事前準備】平手。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="title">
+    <div class="_sctitle">果園</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="setBg">
+    <div class="_bg-img"><img src="https://images.plurk.com/6mnNB0DtbyBwf0Vdu9a5tj.jpg"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3a0c4242a716 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">水圓圓安排好大家的埋伏崗位之後，關鍵的誘餌成員在傍晚時分出發。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「嗨小櫻...女王大人。」<br>雖然不太想要，但艾斯沃又找上她了<br><br>「你能把你這邊最香的樹果和花蜜給我一些嗎? 我要...呃」<br>講出來超奇怪的<br><br>「塗在自己身上當誘餌」<br><br></div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_9aab0038b2a6 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小櫻
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「自己……拿……」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_9aab0038b2a6 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小櫻
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">傍晚的陰天型態嚴重限制了小櫻的毒舌發揮。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「嗯...謝謝。那我拿最甜的這些，還有花蜜...」<br>他將樹果掰開，然後開始用那些汁液像塗乳液一樣塗在自己身上</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_9aab0038b2a6 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小櫻
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">4DF+3 #資源 (4DF+3) ＞ [ ][ ][+][+]+3 ＞ Superb(+5)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_dca7d557e968 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">[ 艾斯沃 ] 免費援引 : 0 → 2</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3a0c4242a716 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※建立局勢形象【香氣四溢】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">他把自己「調味」好之後，來到果園最空曠的地方，也確認自己周圍有足夠的躲藏處都有人可以躲著。<br><br>「好了，各位，我準備好了! 」<br>「有誰躲在我附近的嗎?」<br></div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_1a12c37bab84 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾莉克絲
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">一道電弧閃過，讓艾斯沃看到蹲在樹上的倫琴貓。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">另一邊則是偽裝成果樹的小樹。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">有艾莉克絲就感覺蠻安心的<br><br>藤藤蛇安心的把自己趴下來盤成一圈，假裝在睡覺且毫無防備的樣子</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">4DF+0 #欺瞞 (4DF) ＞ [+][-][+][+] ＞ Fair(+2)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_dca7d557e968 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">[ 艾斯沃 ] 免費援引 : 2 → 1</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※援引局勢形象【香氣四溢】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※檢定 +2</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3a0c4242a716 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※挑戰【揪出兇手】成功。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3a0c4242a716 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">艾斯沃趴在果園中的空地，盤成一團，散發著誘人的香氣，看上去毫無防備的樣子。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3a0c4242a716 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">……而他也確實沒有防備到兇手的逼近，甚至那對尖牙都貼上脖頸，都還沒有察覺到危險。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_1a12c37bab84 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾莉克絲
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">幸好，一道電光解救了艾斯沃，讓他不至於步上小黑的後塵。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3ba3912f2461 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            叉字蝠
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">當他抬起頭的瞬間，這才在黑暗中看到那個暗紫色的身影。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3ba3912f2461 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            叉字蝠
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">那隻蝙蝠的動作迅捷無比，翅膀拍動間毫無聲息。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3ba3912f2461 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            叉字蝠
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「嘖……陷阱。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_1a12c37bab84 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾莉克絲
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">瞬間出現在空地的艾莉克絲，死死盯著天上的叉字蝠，用還閃爍著電弧的腳踢了艾斯沃的肚子：</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_1a12c37bab84 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾莉克絲
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「別裝了，起來做事。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「欸，為什麼是踢我!」<br>他滾了一圈爬起來，藤鞭颼颼地伸出，抓住對方<br><br>「不准逃!」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3a0c4242a716 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            GM
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※局勢形象【未知的犯罪兇手】→【來歷不明的叉字蝠】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">團隊合作: +1</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※團隊合作：+1</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_1a12c37bab84 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾莉克絲
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">4DF+4 #戰鬥 (4DF+4) ＞ [ ][+][ ][ ]+4 ＞ Superb(+5)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3ba3912f2461 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            叉字蝠
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">4DF+4 #運動 (4DF+4) ＞ [+][+][+][-]+4 ＞ Fantastic(+6)</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_dca7d557e968 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">[ GM ] 命運點 : 1 → 0</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3ba3912f2461 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            叉字蝠
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※援引局勢形象【？？？的頭號爪牙】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3ba3912f2461 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            叉字蝠
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※檢定 +2</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※援引局勢形象【渴求昔日關注的退役王牌】</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_dca7d557e968 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            system
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">[ 艾斯沃 ] 命運點 : 2 → 1</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">※檢定 +2</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="halt">
+    <div class="_halt"></div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">遠方的小樹已經來不及趕過來，只匆匆忙忙丟出大片碎岩往天空灑去。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_1a12c37bab84 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾莉克絲
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">在藤蔓跟碎岩的封鎖下，全身上下升騰雷電的艾莉克絲狠狠撞在叉字蝠身上。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3ba3912f2461 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            叉字蝠
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「嗚……」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_3ba3912f2461 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            叉字蝠
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">迅捷輕巧卻脆弱的蝙蝠當場就失去了意識，從天空墜落下來。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="title">
+    <div class="_sctitle">挑戰結束</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">藤藤蛇非常黏膩的落地了，沾上一身沙<br>「好險...以為他要飛走了。」<br><br>她看向艾莉克絲，眨了眨眼<br>「剛才差點沒命呢。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_1a12c37bab84 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾莉克絲
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「哼，有我在這裡，你覺得有可能出事嗎？」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_1a12c37bab84 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾莉克絲
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">倫琴貓一腳踩在叉字蝠身上，驕傲地說：</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_1a12c37bab84 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾莉克絲
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「還是你以為我跟那邊那團沒用的臭嘴花一樣，只能當擺設。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「沒有啦，我就知道有你在沒甚麼好擔心的。」<br><br>他輕戳倒下的叉字蝠<br>「他還醒著嗎? 究竟是來做甚麼的?」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_1a12c37bab84 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾莉克絲
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「抓回去就知道了。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_9aab0038b2a6 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小櫻
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「別……逼……母老虎……動腦……辦不到……」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「噓!」<br>艾斯沃趕緊比了個安靜的手勢</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「我來啦！」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">小樹一把抓起地上的俘虜，接著轉頭看向艾斯沃：</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「哇！兄弟，你好香！」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「這是誘餌啦，感謝你剛剛幫忙」<br>她看著自己黏糊糊的樣子<br><br>「我回去先洗個澡再來審問他」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_1a12c37bab84 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾莉克絲
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「去吧。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_1a12c37bab84 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾莉克絲
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">得勝的昔日王牌昂首闊步地走了。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「好...小樹! 麻煩你把牠搬回去，我們聚集一下大家吧。接下來就是把牠的嘴掰開，看看他有甚麼好說」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「交給我吧！」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_68e4bdfd30bd _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小樹
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">小樹把叉字蝠扛到肩上，學著艾莉克絲的樣子，昂首闊步走了回去。</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_9aab0038b2a6 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小櫻
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「……幼稚……笨蛋……」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「好啦，小櫻。他說了甚麼有趣的事再來跟你說」<br>艾斯沃想了想，果然還是她陰天的樣子比較討喜</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_9aab0038b2a6 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小櫻
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「笨……搬我……過去。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_9aab0038b2a6 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小櫻
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">停頓了片刻，她突然又開口補充：</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_9aab0038b2a6 _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            小櫻
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「你先……洗澡。」</div>
+    </div>
+</div>
+</div><!--EOS-->
+<div class="_script-outer " data-type="talk">
+    
+<div class="_talk _actor_8fd306a55e2c _main ">
+    <div class="_lCol">
+        <div class="_img"></div>
+    </div>
+    <div class="_rCol">
+        <div class="_name">
+            艾斯沃
+            <div class="_channel">[主要]</div>
+            <channel class="_hidden">afc362bbefce</channel>
+        </div>
+        <div class="_content">「馬上就去!」</div>
+    </div>
+</div>
+</div><!--EOS-->
+        </div>
+    </body>
+</html>
